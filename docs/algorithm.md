@@ -56,7 +56,7 @@ There is no log function on the project, so log2 splits v into m * 2^k with 1 <=
 
 ![worst case rounding error](figures/fig4_error_vs_frequency.png)
 
-Autocorrelation costs more. The 242 lags take about 466,000 multiply-accumulates, against about 11,000 butterflies for a 2048 point FFT. The Cortex-M4 does a multiply-accumulate in one cycle, and we estimate roughly 30 ms per block against the 128 ms it takes to collect one. That 30 ms is an estimate, not a measurement.
+Autocorrelation costs more. The 242 lags take about 466,000 multiply-accumulates, against about 11,000 butterflies for a 2048 point FFT. The Cortex-M4 does a multiply-accumulate in one cycle, and I estimate roughly 30 ms per block against the 128 ms it takes to collect one. That 30 ms is an estimate, not a measurement.
 
 ## Signal levels
 
