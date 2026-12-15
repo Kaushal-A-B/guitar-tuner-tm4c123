@@ -1,0 +1,25 @@
+# build output
+*.o
+*.out
+*.elf
+*.axf
+*.map
+*.lst
+Debug/
+Release/
+
+# CCS
+.ccsproject
+.cproject
+.project
+.settings/
+.launches/
+
+# editors and OS
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# host test binary
+test/host_test
