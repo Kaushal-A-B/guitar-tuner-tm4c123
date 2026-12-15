@@ -2,7 +2,7 @@
 
 Guitar tuner for the TM4C123 LaunchPad (TM4C123GH6PM). A piezo disc stuck on the guitar body goes through a small op-amp board into the ADC. The code finds the pitch with autocorrelation and prints TUNE UP, TUNE DOWN or TUNE DONE on the UART, for whichever string you pick with keys 1 to 6.
 
-Made for EE602L (Embedded Systems Lab) at IIT Dharwad, group 5, November 2026. On the bench all six open strings read within about 3.5 cents, and the verdict matched a phone tuner app.
+Made for EE602L (Embedded Systems Lab) at IIT Dharwad, November 2026. On the bench all six open strings read within about 3.5 cents, and the verdict matched a phone tuner app.
 
 ```
 TUNE UP    (81.0 Hz)
@@ -27,7 +27,7 @@ TUNE DONE  (82.4 Hz)
 
 The analog board (LM258 on 5 V) puts the piezo signal on a 1.65 V level, amplifies it (gain 1 to 11 with a pot) and runs it through a second order Sallen-Key low-pass at about 958 Hz. That takes 37 dB off at 8 kHz, the Nyquist frequency. A 1k resistor goes to the ADC pin. Schematic, parts and the KiCad PCB are in [hardware](hardware/).
 
-Timer0A triggers each ADC conversion in hardware, so the sample spacing is exact. The main loop fills a block of 2048 samples. The DC level is removed and a normalised autocorrelation is computed for lags up to 241. For every positive lobe we keep the highest point, then take the first peak that reaches 90 % of the highest one. Picking the first one instead of the highest avoids octave errors. If the highest peak is under 0.8 the block is thrown away as not periodic. A parabola through the three points around the peak gives the fractional lag, and the frequency is 16000 divided by that lag. More detail in [docs/algorithm.md](docs/algorithm.md).
+Timer0A triggers each ADC conversion in hardware, so the sample spacing is exact. The main loop fills a block of 2048 samples. The DC level is removed and a normalised autocorrelation is computed for lags up to 241. For every positive lobe I keep the highest point, then take the first peak that reaches 90 % of the highest one. Picking the first one instead of the highest avoids octave errors. If the highest peak is under 0.8 the block is thrown away as not periodic. A parabola through the three points around the peak gives the fractional lag, and the frequency is 16000 divided by that lag. More detail in [docs/algorithm.md](docs/algorithm.md).
 
 The error in cents is 1200 * log2(f / f_target). There is no math library on the project, so log2 is done with a short series. TUNE UP below -5 cents, TUNE DOWN above +5, TUNE DONE in between.
 
@@ -35,7 +35,7 @@ To keep the output steady, each string has its own quiet limit (mains hum matter
 
 ### Why not an FFT
 
-With 2048 samples at 16 kHz an FFT bin is 7.8 Hz wide, which is up to 80 cents on the low E. Getting to 5 cents by zero padding would need around 33,600 samples, and we don't have that much RAM. The biggest FFT peak on a guitar is also often the 2nd or 3rd harmonic, so you get octave errors. Autocorrelation gives the period straight from a short block.
+With 2048 samples at 16 kHz an FFT bin is 7.8 Hz wide, which is up to 80 cents on the low E. Getting to 5 cents by zero padding would need around 33,600 samples, and I don't have that much RAM. The biggest FFT peak on a guitar is also often the 2nd or 3rd harmonic, so you get octave errors. Autocorrelation gives the period straight from a short block.
 
 <p align="center"><img src="docs/figures/fig5_fft_vs_autocorrelation.png" width="720" alt="FFT peak vs autocorrelation"></p>
 
@@ -82,8 +82,8 @@ This only tests the algorithm on synthetic signals. It does not replace the meas
 ## Things that went wrong
 
 - Every block was flagged as an overrun. An old sample was left in the ADC FIFO, so `Capture()` now empties the FIFO first.
-- The ADC read 2.6 V at rest instead of 1.7 V, and the bare pin read 3.27 V even in reset. That looked like a fault at PE3 on our board, so the input moved to PE2.
-- The pitch was off by about 24 cents. The default PIOSC clock is about 1.4 % off, so we run from the crystal with the PLL.
+- The ADC read 2.6 V at rest instead of 1.7 V, and the bare pin read 3.27 V even in reset. That looked like a fault at PE3 on my board, so the input moved to PE2.
+- The pitch was off by about 24 cents. The default PIOSC clock is about 1.4 % off, so I run from the crystal with the PLL.
 - On faint tails the pitch was off by tens of cents (50 Hz hum), and the attack gave outliers. Fixed with the per-string quiet limit, skipping the first block and the median of 3.
 
 ## What could be better
@@ -94,9 +94,9 @@ This only tests the algorithm on synthetic signals. It does not replace the meas
 - Output is text only. An LCD or LED meter would suit a tuner better.
 - The 30 ms per block processing time is an estimate. It can be measured with a spare GPIO and a scope.
 
-## Authors
+## Author
 
-Kaushal Aditya Bhooshan (EE23BT041) and Divyaansh Dhingra (EE23BT021), Department of Electrical Engineering, IIT Dharwad.
+Kaushal Aditya Bhooshan (EE23BT041), Department of Electrical Engineering, IIT Dharwad.
 
 ## References
 
