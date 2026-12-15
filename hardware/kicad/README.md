@@ -51,7 +51,7 @@ C3 and C4 are polarised, the square pad is plus. On D1 and D2 the band is the ca
 - The "Tuner:" footprints are saved inside the .kicad_pcb and there is no separate library. "Update PCB from schematic" will complain, so open the PCB directly.
 - The PCB was saved in KiCad 10 and the schematic in the KiCad 8 format. Use KiCad 10.
 - `.kicad_prl` is left out, it is only window state.
-- These are layout files only. The report is about the circuit as we built and measured it. There are no test results for this PCB here.
+- These are layout files only. The report is about the circuit as I built and measured it. There are no test results for this PCB here.
 
 ## Before you order
 
