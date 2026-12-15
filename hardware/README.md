@@ -15,7 +15,7 @@ A 1k resistor after the filter limits current into the ADC pin.
 
 ## Parts
 
-Some values were not in the lab, so we made them from series combinations and designed the filter for the real values.
+Some values were not in the lab, so I made them from series combinations and designed the filter for the real values.
 
 | Needed | Built from | Result |
 |---|---|---|
@@ -44,4 +44,4 @@ There is a single sided through-hole layout of this board in [kicad](kicad/). It
 
 The op-amp runs from the LaunchPad 5 V, so it and the microcontroller power up together and the op-amp output can't drive the ADC pin while the microcontroller is off. The 3.3 V pin only feeds the bias divider and D1. All grounds are joined.
 
-The first board used PE3 (AIN0). It read 2.6 V at rest instead of 1.7 V and the bare pin read 3.27 V even in reset, so we think that pin was faulty on our board and moved the input to PE2 (AIN1).
+The first board used PE3 (AIN0). It read 2.6 V at rest instead of 1.7 V and the bare pin read 3.27 V even in reset, so I think that pin was faulty on my board and moved the input to PE2 (AIN1).
